@@ -7,6 +7,8 @@ https://github.com/umami-software/umami/releases
 
 - CI: a Forgejo Actions gate (`.forgejo/workflows/gate.yml`, check «Gate / verify») runs the steps of GitHub's `ci.yml` on every pull request into `dev` or `main` and after each merge into `dev`, so it can be a required check. `pnpm check` (Biome) stays out until dev passes it.
 
+- The generated API client brought up to date (`pnpm generate:api`: `API_VERSION` is `3.4.1-chanwe.2`, the package's version); the gate checks it (`pnpm check:api:client`).
+
 - The CHANWE logo with the trimmed h (brandbook D-0086, Ale 2026-11-25): the logo files are the brandbook's copies again (`brand:sync`).
 
 - Brand copies (chanwe-brandbook D-0079, 2026-11-25): the CHANWE menu's panel has its shadow.
