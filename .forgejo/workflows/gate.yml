@@ -1,0 +1,45 @@
+# The pull-request gate (S39-10): the steps of .github/workflows/ci.yml, on Forgejo's runner.
+# It runs on every pull request into dev or main (no paths filter) so that "Gate / verify (pull_request)" can be a
+# required check on both branches, and after every merge into dev.
+# Runner: label `docker`, container node:24-bookworm; setup-node switches to Node 22, as on GitHub.
+# Not here: `pnpm check` (Biome) still reports errors on dev (2026-12-08); it joins the gate once dev is clean.
+name: Gate
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev]
+
+# A new push to a pull request cancels the run still going for the older commit.
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DATABASE_URL: "postgresql://user:pass@localhost:5432/dummy"
+  SKIP_DB_CHECK: 1
+  # The Docker image's low-memory Next build (next.config.ts): three jobs share the runner's 8 GB.
+  NEXT_LOW_MEMORY_BUILD: 1
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  verify:
+    runs-on: docker
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # pnpm/action-setup may not be mirrored on data.forgejo.org: the pnpm of package.json's engines, from npm.
+      - run: npm install -g pnpm@12.3.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm openapi:generate
+      - run: pnpm openapi:check --explicit
+      - run: pnpm check:api:client
+      - run: pnpm build:packages
+      - run: pnpm test
+      - run: pnpm test:packages
+      - run: pnpm build
