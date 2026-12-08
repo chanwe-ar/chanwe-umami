@@ -5,6 +5,8 @@ https://github.com/umami-software/umami/releases
 
 ## Unreleased
 
+- The Forgejo gate also runs on pull requests into `master` (S39): `master` is protected and requires it, and the deploy branch would otherwise take no merge.
+
 - CI: a Forgejo Actions gate (`.forgejo/workflows/gate.yml`, check «Gate / verify») runs the steps of GitHub's `ci.yml` on every pull request into `dev` or `main` and after each merge into `dev`, so it can be a required check. `pnpm check` (Biome) stays out until dev passes it.
 
 - The generated API client brought up to date (`pnpm generate:api`: `API_VERSION` is `3.4.1-chanwe.2`, the package's version); the gate checks it (`pnpm check:api:client`).

@@ -1,13 +1,13 @@
 # The pull-request gate (S39-10): the steps of .github/workflows/ci.yml, on Forgejo's runner.
-# It runs on every pull request into dev or main (no paths filter) so that "Gate / verify (pull_request)" can be a
-# required check on both branches, and after every merge into dev.
+# It runs on every pull request into dev, main or master (no paths filter) so that "Gate / verify (pull_request)" can
+# be a required check on each (this fork deploys from master, which is protected too), and after every merge into dev.
 # Runner: label `docker`, container node:24-bookworm; setup-node switches to Node 22, as on GitHub.
 # Not here: `pnpm check` (Biome) still reports errors on dev (2026-12-08); it joins the gate once dev is clean.
 name: Gate
 
 on:
   pull_request:
-    branches: [dev, main]
+    branches: [dev, main, master]
   push:
     branches: [dev]
 
