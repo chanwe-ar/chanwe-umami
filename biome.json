@@ -6,7 +6,16 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!!**/dist", "!!public/openapi.json", "!!src/brand"]
+    "includes": [
+      "**",
+      "!!**/dist",
+      "!!public/openapi.json",
+      "!!src/brand",
+      "!!public/brand",
+      "!!src/app/chanwe-theme.css",
+      "!!src/app/chanwe-web-navigation.css",
+      "!!src/lib/chanwe-web-navigation.mjs"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -61,5 +70,22 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "**",
+        "!brand-copies.test.mjs",
+        "!.forgejo/**",
+        "!src/app/(main)/ChanweWebNavigation.tsx",
+        "!src/app/api/auth/oidc/**",
+        "!src/app/signout/**",
+        "!src/components/common/ChanweBrand.tsx",
+        "!src/lib/brand.ts",
+        "!src/lib/chanwe-web-navigation.test.ts"
+      ],
+      "formatter": { "enabled": false },
+      "assist": { "actions": { "source": { "organizeImports": "off" } } }
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-import { ENTITY_TYPE } from '@/lib/constants';
+
 import type { Auth } from '@/lib/types';
 import { canViewWebsite } from './website';
 

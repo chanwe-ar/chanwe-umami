@@ -9,18 +9,16 @@ beforeEach(() => {
   document.body.innerHTML = '';
   vi.stubGlobal(
     'fetch',
-    vi
-      .fn()
-      .mockResolvedValue(
-        Response.json({
-          name: 'Ana',
-          email: 'ana@example.test',
-          photo: 'data:image/png;base64,YWJj',
-          jobTitle: 'Consultant',
-          roles: ['Consultant'],
-          access: ['Calendar'],
-        }),
-      ),
+    vi.fn().mockResolvedValue(
+      Response.json({
+        name: 'Ana',
+        email: 'ana@example.test',
+        photo: 'data:image/png;base64,YWJj',
+        jobTitle: 'Consultant',
+        roles: ['Consultant'],
+        access: ['Calendar'],
+      }),
+    ),
   );
   delete window.__CHANWE_DESKTOP__;
 });

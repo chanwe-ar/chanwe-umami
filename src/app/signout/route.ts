@@ -25,7 +25,7 @@ export function GET() {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
-      'Content-Security-Policy': "frame-ancestors https://espacios.chanwe.ar",
+      'Content-Security-Policy': 'frame-ancestors https://espacios.chanwe.ar',
     },
   });
 }

@@ -3,7 +3,13 @@
 // tone "auto" draws the ink wordmark and swaps to white on the dark theme;
 // tone "inverse" is for dark surfaces such as the sidebar rail.
 // product={false} draws the wordmark alone (the top bar's centre).
-export function ChanweBrand({ tone = 'auto', product = true }: { tone?: 'auto' | 'inverse'; product?: boolean }) {
+export function ChanweBrand({
+  tone = 'auto',
+  product = true,
+}: {
+  tone?: 'auto' | 'inverse';
+  product?: boolean;
+}) {
   const base = `${process.env.basePath || ''}/brand/logos`;
 
   return (
