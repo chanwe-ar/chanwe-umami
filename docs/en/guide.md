@@ -89,10 +89,10 @@ the round's `chanwe-update --deploy` does not deploy it either (merging deploys 
 merge to `master`:
 
 ```bash
-ssh apps chanwe-update --infra umami --rebuild
+ssh middle chanwe-update --infra umami --rebuild
 ```
 
 It resets `/srv/src/umami` to `origin/master`, tags the running image `chanwe/umami:previous`, builds, recreates and waits
 for the health check. No automatic rollback on this path: revert on `master` and run it again (`:previous` stays for a
-manual switch). Migrations are not undone. `ssh apps chanwe-update --infra umami --dry-run` tells you whether upstream
+manual switch). Migrations are not undone. `ssh middle chanwe-update --infra umami --dry-run` tells you whether upstream
 has a newer release.

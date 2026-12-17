@@ -35,7 +35,7 @@ La capa de CHANWE (todo lo demás es Umami o el SSO de Polyjapan, documentado en
 
 ## Dónde corre
 
-**En el servidor de casa** (`chanwe-proxmox-server`), stack `stacks/umami`: contenedor `umami`, construido en la VM desde
+**En el servidor de casa** (`chanwe-proxmox-server`), stack `stacks/umami`: contenedor `umami`, construido en la VM `middle` desde
 `/srv/src/umami` (este repo, rama `master`) con este `Dockerfile`, puerto 3000, health `/api/heartbeat`, sitio de Caddy
 `15-umami.caddy`. Base `umami` en el PostgreSQL compartido, Redis base 2. El servicio `chanwe-umami` de Railway es
 historia.
