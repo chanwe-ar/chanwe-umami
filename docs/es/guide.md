@@ -38,7 +38,9 @@ abierto, y la navegación móvil.
 
 `src/lib/chanwe-web-navigation.mjs` (copia, textos en es/en/it/pt) y `src/app/(main)/ChanweWebNavigation.tsx`. Dentro de
 la app de escritorio no hace nada (`window.__CHANWE_DESKTOP__`). Tests: `src/lib/chanwe-web-navigation.test.ts`,
-`src/app/(main)/TopNav.test.tsx`.
+`src/app/(main)/TopNav.test.tsx`. El script puede dibujar una fila de tema de tres estados (`getThemeChoice` /
+`onThemeChoice`); Umami pasa los dos estados (`getTheme` / `onTheme`), así que su menú muestra un solo ítem «Tema
+oscuro» / «Tema claro».
 
 ### Entrada con Identity
 

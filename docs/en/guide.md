@@ -37,7 +37,8 @@ and the mobile nav.
 
 `src/lib/chanwe-web-navigation.mjs` (copy, labels in es/en/it/pt) and `src/app/(main)/ChanweWebNavigation.tsx`. It does
 nothing inside the desktop app (`window.__CHANWE_DESKTOP__`). Tests: `src/lib/chanwe-web-navigation.test.ts`,
-`src/app/(main)/TopNav.test.tsx`.
+`src/app/(main)/TopNav.test.tsx`. The script can draw a three-state theme row (`getThemeChoice` / `onThemeChoice`);
+Umami passes the two-state `getTheme` / `onTheme`, so its menu shows one «Dark theme» / «Light theme» item.
 
 ### Identity sign-in
 

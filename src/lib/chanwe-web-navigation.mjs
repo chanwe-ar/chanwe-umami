@@ -2,10 +2,11 @@
 (function () {
   'use strict';
   const COPY = {
-    es: ['Aplicaciones', 'Opciones', 'Ayuda', 'Tema claro', 'Tema oscuro', 'Idioma', 'Cerrar sesión', 'Cuenta', 'No pudimos guardar el cambio.'],
-    en: ['Apps', 'Options', 'Help', 'Light theme', 'Dark theme', 'Language', 'Sign out', 'Account', 'Could not save the change.'],
-    it: ['Applicazioni', 'Opzioni', 'Aiuto', 'Tema chiaro', 'Tema scuro', 'Lingua', 'Esci', 'Account', 'Impossibile salvare la modifica.'],
-    pt: ['Aplicativos', 'Opções', 'Ajuda', 'Tema claro', 'Tema escuro', 'Idioma', 'Sair', 'Conta', 'Não foi possível salvar a alteração.'],
+    // 9-12 (spec 004): the three-state theme row, «Tema» and its choices.
+    es: ['Aplicaciones', 'Opciones', 'Ayuda', 'Tema claro', 'Tema oscuro', 'Idioma', 'Cerrar sesión', 'Cuenta', 'No se pudo guardar el cambio.', 'Tema', 'Claro', 'Oscuro', 'Sistema'],
+    en: ['Apps', 'Options', 'Help', 'Light theme', 'Dark theme', 'Language', 'Sign out', 'Account', 'Could not save the change.', 'Theme', 'Light', 'Dark', 'System'],
+    it: ['Applicazioni', 'Opzioni', 'Aiuto', 'Tema chiaro', 'Tema scuro', 'Lingua', 'Esci', 'Account', 'Impossibile salvare la modifica.', 'Tema', 'Chiaro', 'Scuro', 'Sistema'],
+    pt: ['Aplicativos', 'Opções', 'Ajuda', 'Tema claro', 'Tema escuro', 'Idioma', 'Sair', 'Conta', 'Não foi possível salvar a alteração.', 'Tema', 'Claro', 'Escuro', 'Sistema'],
   };
   const PATHS = {
     grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -40,17 +41,41 @@
     function close(focus) { panel?.remove(); panel = null; trigger.setAttribute('aria-expanded', 'false'); if (focus) trigger.focus(); }
     function open() {
       panel = document.createElement('span'); panel.className = 'cw-web-utilities__panel'; panel.setAttribute('role', 'menu'); panel.setAttribute('aria-label', text[1]);
+      const failed = () => { if (panel && !panel.querySelector('.cw-web-utilities__error')) { const error = document.createElement('span'); error.className = 'cw-web-utilities__error'; error.setAttribute('role', 'alert'); error.textContent = text[8]; panel.append(error); } };
       const item = (label, glyph, href, action) => {
         const node = control(label, glyph, href); node.className = 'cw-web-utilities__item'; node.setAttribute('role', 'menuitem'); node.append(document.createTextNode(label));
-        if (action) node.addEventListener('click', async () => { try { await action(); if (!node.dataset.expand) close(true); } catch { const error = document.createElement('span'); error.setAttribute('role', 'alert'); error.textContent = text[8]; panel?.append(error); } });
+        if (action) node.addEventListener('click', async () => { try { await action(); if (!node.dataset.expand) close(true); } catch { failed(); } });
         panel.append(node); return node;
       };
       item(text[2], 'help', options.helpHref || 'mailto:help@chanwe.com.ar');
-      item(text[options.getTheme?.() === 'dark' ? 3 : 4], 'theme', null, options.onTheme);
+      // Spec 004: an app that can keep a three-state choice (Claro / Oscuro / Sistema) passes getThemeChoice and
+      // onThemeChoice ('light' | 'dark' | 'system'); the row lists the three as radios, the current one checked, as the
+      // language list does. onThemeChoice rejects when the choice can't be saved: the error line shows. Without them,
+      // the two-state item (getTheme / onTheme) stays as it was.
+      if (options.getThemeChoice && options.onThemeChoice) {
+        // getThemeChoice may answer null (a theme the three don't name, such as high contrast): then none is checked,
+        // so any pick is a visible change.
+        const current = options.getThemeChoice();
+        const group = document.createElement('span'); group.className = 'cw-web-utilities__group'; group.setAttribute('role', 'group'); group.setAttribute('aria-label', text[9]);
+        // One choice at a time: while one is being saved the others wait (a quick second click would race it).
+        let pending = false;
+        const label = document.createElement('span'); label.className = 'cw-web-utilities__label'; label.setAttribute('aria-hidden', 'true'); label.append(icon('theme'), document.createTextNode(text[9])); group.append(label);
+        for (const [value, word] of [['light', text[10]], ['dark', text[11]], ['system', text[12]]]) {
+          const choice = document.createElement('button'); choice.type = 'button'; choice.className = 'cw-web-utilities__item cw-web-utilities__choice'; choice.textContent = word; choice.dataset.theme = value; choice.setAttribute('role', 'menuitemradio'); choice.setAttribute('aria-checked', String(value === current));
+          choice.addEventListener('click', async () => {
+            if (pending) return;
+            pending = true; group.setAttribute('aria-busy', 'true');
+            panel?.querySelector('.cw-web-utilities__error')?.remove();
+            try { await options.onThemeChoice(value); for (const other of group.querySelectorAll('[role="menuitemradio"]')) other.setAttribute('aria-checked', String(other === choice)); close(true); } catch { failed(); } finally { pending = false; group.removeAttribute('aria-busy'); }
+          });
+          group.append(choice);
+        }
+        panel.append(group);
+      } else item(text[options.getTheme?.() === 'dark' ? 3 : 4], 'theme', null, options.onTheme);
       if (options.languageHref) item(text[5], 'globe', options.languageHref);
       else if (options.onLocale) {
         item(text[5] + ' · ' + locale.toUpperCase(), 'globe', null, () => {
-          if (panel.querySelector('[role="menuitemradio"]')) return;
+          if (panel.querySelector('.cw-web-utilities__language')) return;
           for (const [code, name] of [['es', 'Español'], ['en', 'English'], ['it', 'Italiano'], ['pt', 'Português']]) {
             const choice = document.createElement('button'); choice.type = 'button'; choice.className = 'cw-web-utilities__item cw-web-utilities__language'; choice.textContent = name; choice.lang = code; choice.setAttribute('role', 'menuitemradio'); choice.setAttribute('aria-checked', String(code === locale));
             choice.addEventListener('click', async () => { try { await options.onLocale(code); close(true); } catch { choice.setAttribute('aria-invalid', 'true'); } }); panel.append(choice);
@@ -64,8 +89,11 @@
     // Language expansion stays open; other action buttons close after success.
     trigger.addEventListener('click', () => panel ? close() : open());
     const outside = event => { if (!root.contains(event.target)) close(); };
+    // Listened to on the menu itself, not the document: while the menu is open its keys stop here, so a host's own
+    // shortcuts on the document or window (Files moves its active row on the arrows and opens it on Enter) never get them.
     const keys = event => {
       if (!root.contains(document.activeElement) || accountPanel) return;
+      if (panel && ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', ' ', 'Escape'].includes(event.key)) event.stopPropagation();
       if (event.key === 'Escape') { event.preventDefault(); close(true); }
       if (event.key === 'Tab') close();
       if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
@@ -93,16 +121,16 @@
       if (options.accountHref) { const native = appendText(accountPanel, 'a', accountText[8]); native.href = options.accountHref; }
       const link = appendText(accountPanel, 'a', accountText[4]); link.href = 'https://espacios.chanwe.ar/?tab=profile'; link.className = 'cw-web-account__link';
     };
-    const accountKeys = event => { if (event.key === 'Escape' && accountPanel) { event.preventDefault(); event.stopImmediatePropagation(); closeAccount(true); } };
+    const accountKeys = event => { if (accountPanel && ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', ' ', 'Escape'].includes(event.key)) event.stopPropagation(); if (event.key === 'Escape' && accountPanel) { event.preventDefault(); closeAccount(true); } };
     const accountOutside = event => { if (!accountRoot.contains(event.target)) closeAccount(); };
     if (options.avatar !== false) {
       accountRoot.append(avatar); root.append(accountRoot);
       avatar.addEventListener('click', () => { if (accountPanel) { closeAccount(); return; } close(); accountPanel = document.createElement('div'); accountPanel.className = 'cw-web-account__panel'; accountPanel.setAttribute('role', 'dialog'); accountPanel.setAttribute('aria-label', text[7]); accountRoot.append(accountPanel); avatar.setAttribute('aria-expanded', 'true'); drawAccount(); accountPanel.querySelector('a')?.focus(); });
-      document.addEventListener('keydown', accountKeys); document.addEventListener('pointerdown', accountOutside);
+      accountRoot.addEventListener('keydown', accountKeys); document.addEventListener('pointerdown', accountOutside);
       fetch('https://espacios.chanwe.ar/api/navigation-profile', { credentials: 'include', cache: 'no-store', signal: controller.signal }).then(response => { if (!response.ok) throw new Error('profile'); return response.json(); }).then(data => { accountData = data; if (typeof data.photo === 'string' && data.photo.startsWith('data:image/png;base64,')) { const image = document.createElement('img'); image.src = data.photo; image.alt = ''; image.addEventListener('error', () => avatar.replaceChildren(icon('user'))); avatar.replaceChildren(image); } }).catch(() => {}).finally(() => { loading = false; if (accountPanel) drawAccount(); });
     }
-    container.append(root); document.addEventListener('pointerdown', outside); document.addEventListener('keydown', keys);
-    return () => { controller.abort(); closeAccount(); document.removeEventListener('keydown', accountKeys); document.removeEventListener('pointerdown', accountOutside); close(); root.remove(); document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', keys); };
+    container.append(root); document.addEventListener('pointerdown', outside); menuRoot.addEventListener('keydown', keys);
+    return () => { controller.abort(); closeAccount(); accountRoot.removeEventListener('keydown', accountKeys); document.removeEventListener('pointerdown', accountOutside); close(); root.remove(); document.removeEventListener('pointerdown', outside); menuRoot.removeEventListener('keydown', keys); };
   }
   window.ChanweWebNavigation = Object.freeze({ mount });
 })();

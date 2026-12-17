@@ -60,3 +60,4 @@
 2026-11-02 11:12 : CHANWE v2 in Umami (brandbook brand-v2.md, unification plan T5.4) — @alejandro.abraham
 2026-11-02 14:24 : Umami: bar runs edge to edge above rail — @alejandro.abraham
 2026-11-03 09:05 : Docs: es/en start_here, data-tree, guide; CHANGELOG; .env.example; local run — @alejandro.abraham
+2026-12-16 22:30 : TRAP pnpm test locally on Node 26: ~17 files fail (localStorage undefined, timeouts) on clean dev too; CI (Node 22, DATABASE_URL dummy) is the gate. A worktree needs DATABASE_URL set and pnpm 12.3.4 (engines) — @sal
