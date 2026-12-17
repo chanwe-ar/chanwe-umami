@@ -4,7 +4,7 @@
 import type { RequestOptions } from '../types';
 import type { components, operations as OperationTypes } from './types';
 
-export const API_VERSION = '3.4.1-chanwe.2';
+export const API_VERSION = '3.4.1-chanwe.3';
 
 export type HttpMethod = 'get' | 'post' | 'put' | 'patch' | 'delete';
 
