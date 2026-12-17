@@ -5,6 +5,16 @@ https://github.com/umami-software/umami/releases
 
 ## Unreleased
 
+## 3.4.1-chanwe.3 - 2026-12-17
+
+- Brand copies from chanwe-brandbook (spec 004, 2026-12-16): the Options menu and the account panel float on the kit's glass (menu radius 12, account panel 16, rows 8; the bar's buttons round), and the chosen row of a list (the language) is orange with white text (D-0026). The navigation script gains an optional three-state theme row (Light / Dark / System) for apps that pass `getThemeChoice` / `onThemeChoice`; Umami still passes `getTheme` / `onTheme` and keeps its one «Dark theme» / «Light theme» item. The menu's keys stay inside it while it is open.
+
+- The Forgejo gate also runs on pull requests into `master` (S39): `master` is protected and requires it, and the deploy branch would otherwise take no merge.
+
+- CI: a Forgejo Actions gate (`.forgejo/workflows/gate.yml`, check «Gate / verify») runs the steps of GitHub's `ci.yml` on every pull request into `dev` or `main` and after each merge into `dev`, so it can be a required check. `pnpm check` (Biome) stays out until dev passes it.
+
+- The generated API client brought up to date (`pnpm generate:api`: `API_VERSION` is `3.4.1-chanwe.2`, the package's version); the gate checks it (`pnpm check:api:client`).
+
 - The CHANWE logo with the trimmed h (brandbook D-0086, Ale 2026-11-25): the logo files are the brandbook's copies again (`brand:sync`).
 
 - Brand copies (chanwe-brandbook D-0079, 2026-11-25): the CHANWE menu's panel has its shadow.

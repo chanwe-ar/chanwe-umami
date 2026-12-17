@@ -22,7 +22,7 @@ CHANWE's layer (everything else is Umami or Polyjapan's SSO, documented upstream
 | Theme and charts | `src/app/chanwe-theme.css`, `src/brand/tokens.{css,json}`, `src/lib/brand.ts`, `src/lib/colors.ts`, `src/components/charts/Chart.tsx`, `src/components/metrics/*`, `src/components/common/{ChanweBrand,PageHeader}.tsx` | Maps Umami's Zen variables onto the brand tokens (light and dark) and colours Chart.js series from the tokens. |
 | Fonts, icons, veil | `src/fonts/`, `src/app/layout.tsx`, `public/favicon*`, `public/*-chrome-*.png`, `public/site.webmanifest`, `public/brand/` | Satoshi, Schibsted Grotesk and JetBrains Mono via `next/font/local`; the app icon; the app veil. Copies from `chanwe-brandbook` (`brand/consumers.json`). |
 | Security | `src/lib/crypto.ts`, `src/lib/two-factor/crypto.ts` (+ tests) | 16-byte AES-GCM tags. |
-| Ops | `Dockerfile`, `.github/workflows/`, `.env.chanwe.example` | Node 22 Alpine image; CI on GitHub's standard runners, gitleaks via its CLI, upstream cloud deploy dropped. |
+| Ops | `Dockerfile`, `.forgejo/workflows/gate.yml`, `.github/workflows/`, `.env.chanwe.example` | Node 22 Alpine image; the pull-request gate (`Gate / verify`) runs on Forgejo's runner on every PR into `dev` or `main` and after each merge into `dev` (the steps of GitHub's `ci.yml`); the GitHub workflows stay for the read-only copy (gitleaks via its CLI, upstream cloud deploy dropped). |
 
 ## Who uses it
 
