@@ -39,12 +39,13 @@
      the pane (12px); the control slots are made pills one by one below.
      Tailwind's scale gives rows 8px, panes 12px, surfaces 16px, bands 24px. */
   --zen-radius: var(--cw-brand-radius-pane);
-  --radius-sm: var(--cw-brand-radius-row);
-  --radius-md: var(--cw-brand-radius-pane);
-  --radius-lg: var(--cw-brand-radius-pane);
-  --radius-xl: var(--cw-brand-radius-surface);
-  --radius-2xl: var(--cw-brand-radius-surface);
-  --radius-3xl: var(--cw-brand-radius-band);
+  /* D-0349: Umami draws these on an arc: the size without the corner multiplier. */
+  --radius-sm: calc(var(--cw-brand-radius-row) / var(--cw-brand-corner-scale));
+  --radius-md: calc(var(--cw-brand-radius-pane) / var(--cw-brand-corner-scale));
+  --radius-lg: calc(var(--cw-brand-radius-pane) / var(--cw-brand-corner-scale));
+  --radius-xl: calc(var(--cw-brand-radius-surface) / var(--cw-brand-corner-scale));
+  --radius-2xl: calc(var(--cw-brand-radius-surface) / var(--cw-brand-corner-scale));
+  --radius-3xl: calc(var(--cw-brand-radius-band) / var(--cw-brand-corner-scale));
 
   /* Zen's neutral scale, re-pointed at the slate-on-paper brand scale. */
   --zen-palette-50: var(--cw-brand-paper);
@@ -279,7 +280,7 @@ h6,
   margin: var(--cw-brand-space-sm) 0 var(--cw-brand-space-sm) var(--cw-brand-space-sm);
   padding: 0 10px 10px;
   border: 0;
-  border-radius: var(--cw-brand-radius-surface);
+  border-radius: var(--cw-brand-radius-surface); corner-shape: var(--cw-brand-corner-surface);
   background-color: var(--chanwe-rail-bg);
   -webkit-backdrop-filter: blur(var(--cw-brand-glass-blur));
   backdrop-filter: blur(var(--cw-brand-glass-blur));
@@ -316,7 +317,7 @@ h6,
   justify-content: center;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: var(--cw-brand-radius-pill) !important;
+  border-radius: var(--cw-brand-radius-pill) !important; corner-shape: round !important;
   background: var(--cw-brand-pane) !important;
   color: var(--cw-brand-body-fg);
   box-shadow: inset 0 0 0 1px var(--cw-brand-rule), var(--cw-brand-shadow-lift);
@@ -341,7 +342,7 @@ h6,
 }
 
 .chanwe-sidenav a > * {
-  border-radius: var(--cw-brand-radius-row);
+  border-radius: var(--cw-brand-radius-row); corner-shape: var(--cw-brand-corner-surface);
 }
 
 .chanwe-sidenav a:hover > * {
@@ -465,7 +466,7 @@ h6,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--cw-brand-radius-pill);
+  border-radius: var(--cw-brand-radius-pill); corner-shape: round;
   color: var(--cw-brand-fg-subtle);
   transition:
     color 0.2s,
@@ -606,7 +607,7 @@ h6,
 [data-slot="menu-trigger"],
 [data-slot="tooltip-trigger"][data-variant],
 [data-slot="toggle-group-item"] {
-  border-radius: var(--cw-brand-radius-pill);
+  border-radius: var(--cw-brand-radius-pill); corner-shape: var(--cw-brand-corner-pill);
   text-transform: none;
   letter-spacing: 0;
   font-weight: 500;
@@ -644,14 +645,14 @@ h6,
 [data-slot="search-field"] > div,
 [data-slot="number-field-group"] {
   border-color: var(--chanwe-control-border);
-  border-radius: var(--cw-brand-radius-pill);
+  border-radius: var(--cw-brand-radius-pill); corner-shape: var(--cw-brand-corner-pill);
   background-color: var(--cw-brand-pane);
   box-shadow: none;
 }
 
 /* A multi-line field is a pane (brand-v2.md §3). */
 [data-slot="textarea"] {
-  border-radius: var(--cw-brand-radius-surface);
+  border-radius: var(--cw-brand-radius-surface); corner-shape: var(--cw-brand-corner-surface);
 }
 
 [data-slot="input"]:focus-within,
@@ -668,13 +669,13 @@ h6,
   gap: 2px;
   padding: 3px;
   border: 0;
-  border-radius: var(--cw-brand-radius-pill);
+  border-radius: var(--cw-brand-radius-pill); corner-shape: var(--cw-brand-corner-pill);
   background-color: var(--cw-brand-tint);
 }
 
 [data-slot="tabs-trigger"] {
   padding-inline: 14px;
-  border-radius: var(--cw-brand-radius-pill);
+  border-radius: var(--cw-brand-radius-pill); corner-shape: var(--cw-brand-corner-pill);
 }
 
 [data-slot="tabs-indicator"] {
@@ -701,7 +702,7 @@ h6,
 /* Pills and badges: mono caps, pills. */
 [data-slot="badge"],
 [data-slot="tag"] {
-  border-radius: var(--cw-brand-radius-pill);
+  border-radius: var(--cw-brand-radius-pill); corner-shape: var(--cw-brand-corner-pill);
   font: 500 11px / 1 var(--chanwe-font-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -760,6 +761,7 @@ h6,
    hairline, rest depth (brand-v2.md §2, §4). */
 .bg-surface.border[class*="rounded-[var(--zen-radius)]"] {
   border-color: var(--cw-brand-rule);
+  border-radius: var(--zen-radius); corner-shape: var(--cw-brand-corner-surface);
   box-shadow: var(--cw-brand-shadow-rest);
 }
 
@@ -768,7 +770,7 @@ h6,
   gap: 10px;
   padding: 16px 20px 20px;
   border-color: transparent;
-  border-radius: var(--cw-brand-radius-pane);
+  border-radius: var(--cw-brand-radius-pane); corner-shape: var(--cw-brand-corner-surface);
   background-color: var(--cw-brand-pane);
   box-shadow: inset 0 0 0 1px var(--cw-brand-rule), var(--cw-brand-shadow-rest);
 }
@@ -789,7 +791,7 @@ h6,
 }
 
 .chanwe-change {
-  border-radius: var(--cw-brand-radius-pill);
+  border-radius: var(--cw-brand-radius-pill); corner-shape: var(--cw-brand-corner-pill);
   font: 500 11px / 1 var(--chanwe-font-mono);
   letter-spacing: 0.06em;
 }
@@ -803,7 +805,7 @@ h6,
 /* Chart.js draws on canvas with colours from src/lib/brand.ts; the legend is HTML. */
 [data-slot="tooltip-bubble"],
 [data-slot="tooltip"] {
-  border-radius: var(--cw-brand-radius-row);
+  border-radius: var(--cw-brand-radius-row); corner-shape: var(--cw-brand-corner-surface);
   box-shadow: var(--cw-brand-shadow-overlay);
 }
 
