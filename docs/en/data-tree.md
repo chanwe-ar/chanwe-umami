@@ -12,7 +12,7 @@ CHANWE adds **no tables or columns**.
 
 ```mermaid
 flowchart LR
-  subgraph VM["home server, VM apps"]
+  subgraph VM["home server, VM middle"]
     U["container umami<br/>(Next.js standalone, built from this repo)"]
     PG[("PostgreSQL 18, container postgres<br/>database umami")]
     RD[("Redis (stack cache), db 2<br/>auth:* session keys, 7-day TTL")]

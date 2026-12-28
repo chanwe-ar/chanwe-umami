@@ -34,7 +34,7 @@ CHANWE's layer (everything else is Umami or Polyjapan's SSO, documented upstream
 
 ## Where it runs
 
-**The home server** (`chanwe-proxmox-server`), stack `stacks/umami`: container `umami`, built on the VM from
+**The home server** (`chanwe-proxmox-server`), stack `stacks/umami`: container `umami`, built on the `middle` VM from
 `/srv/src/umami` (this repo, branch `master`) with this `Dockerfile`, port 3000, health `/api/heartbeat`, Caddy site
 `15-umami.caddy`. Database `umami` on the shared PostgreSQL, Redis database 2. The Railway service `chanwe-umami` is
 history.

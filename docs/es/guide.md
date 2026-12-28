@@ -91,10 +91,10 @@ En el servidor de casa, Umami es un stack de infraestructura (`INFRA` en
 (mergear no despliega nada desde S24, 2026-11-23). Después del merge a `master`:
 
 ```bash
-ssh apps chanwe-update --infra umami --rebuild
+ssh middle chanwe-update --infra umami --rebuild
 ```
 
 Lleva `/srv/src/umami` a `origin/master`, etiqueta la imagen que corre como `chanwe/umami:previous`, construye, recrea y
 espera el health check. Este camino no tiene rollback automático: revertí en `master` y corrélo de nuevo (`:previous`
-queda para cambiarla a mano). Las migraciones no se deshacen. `ssh apps chanwe-update --infra umami --dry-run` te dice si
+queda para cambiarla a mano). Las migraciones no se deshacen. `ssh middle chanwe-update --infra umami --dry-run` te dice si
 upstream tiene una versión más nueva.

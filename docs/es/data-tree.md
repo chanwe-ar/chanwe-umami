@@ -12,7 +12,7 @@ El esquema es de Umami (Prisma, migraciones en `prisma/migrations`, aplicadas al
 
 ```mermaid
 flowchart LR
-  subgraph VM["servidor de casa, VM apps"]
+  subgraph VM["servidor de casa, VM middle"]
     U["contenedor umami<br/>(Next.js standalone, construido desde este repo)"]
     PG[("PostgreSQL 18, contenedor postgres<br/>base umami")]
     RD[("Redis (stack cache), base 2<br/>claves de sesión auth:*, TTL 7 días")]

@@ -5,6 +5,12 @@ https://github.com/umami-software/umami/releases
 
 ## Unreleased
 
+## 3.4.1-chanwe.4 - 2026-12-28
+
+- **Brand copies from chanwe-brandbook: G2 corners** (D-0349, Ale 2026-12-27): surfaces, pills and the shell take a
+  superellipse where the browser draws `corner-shape`; elsewhere the corners are what they were.
+- Docs (es/en): Umami runs on the home server's `middle` VM, not `apps`: the deploy is `ssh middle chanwe-update --infra umami --rebuild` (guide, start_here, data-tree).
+
 ## 3.4.1-chanwe.3 - 2026-12-17
 
 - Brand copies from chanwe-brandbook (spec 004, 2026-12-16): the Options menu and the account panel float on the kit's glass (menu radius 12, account panel 16, rows 8; the bar's buttons round), and the chosen row of a list (the language) is orange with white text (D-0026). The navigation script gains an optional three-state theme row (Light / Dark / System) for apps that pass `getThemeChoice` / `onThemeChoice`; Umami still passes `getTheme` / `onTheme` and keeps its one «Dark theme» / «Light theme» item. The menu's keys stay inside it while it is open.
