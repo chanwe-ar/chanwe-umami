@@ -5,6 +5,8 @@ https://github.com/umami-software/umami/releases
 
 ## Unreleased
 
+## 3.4.1-chanwe.4 - 2026-12-28
+
 - **Brand copies from chanwe-brandbook: G2 corners** (D-0349, Ale 2026-12-27): surfaces, pills and the shell take a
   superellipse where the browser draws `corner-shape`; elsewhere the corners are what they were.
 - Docs (es/en): Umami runs on the home server's `middle` VM, not `apps`: the deploy is `ssh middle chanwe-update --infra umami --rebuild` (guide, start_here, data-tree).
