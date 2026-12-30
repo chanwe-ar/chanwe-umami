@@ -67,14 +67,14 @@ export default function ({ children }) {
     >
       <head>
         {/* CHANWE icon set (chanwe-app-launcher public/brand/icons): the orange
-            bar-chart tile. ?v=2 busts the browser cache of the Umami defaults. */}
+            bar-chart tile. Raise ?v= when the icons change: browsers keep them. */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
         <link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
         <link rel="manifest" href="/site.webmanifest" crossOrigin="use-credentials" />
-        <link rel="mask-icon" href="/safari-pinned-tab.svg?v=2" color={BRAND.primary} />
+        <link rel="mask-icon" href="/safari-pinned-tab.svg?v=3" color={BRAND.primary} />
         <meta name="msapplication-TileColor" content={BRAND.primary} />
         <meta name="theme-color" content={BRAND.paper} media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content={BRAND.ink} media="(prefers-color-scheme: dark)" />
