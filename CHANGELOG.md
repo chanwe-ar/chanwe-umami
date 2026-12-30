@@ -5,6 +5,8 @@ https://github.com/umami-software/umami/releases
 
 ## Unreleased
 
+- The iPhone, PNG and Safari icons ask for `?v=3` too: with `?v=2`, a browser that had the old icon kept it.
+
 ## 3.4.1-chanwe.5 - 2026-12-30
 
 - **Umami's app icon with G2 corners** (chanwe-brandbook D-0361, Ale 2026-12-30): a softer symbol on the new tile, copied by its `brand:sync`; the favicon goes to `?v=3`.
