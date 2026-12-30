@@ -5,6 +5,10 @@ https://github.com/umami-software/umami/releases
 
 ## Unreleased
 
+## 3.4.1-chanwe.5 - 2026-12-30
+
+- **Umami's app icon with G2 corners** (chanwe-brandbook D-0361, Ale 2026-12-30): a softer symbol on the new tile, copied by its `brand:sync`; the favicon goes to `?v=3`.
+
 ## 3.4.1-chanwe.4 - 2026-12-28
 
 - **Brand copies from chanwe-brandbook: G2 corners** (D-0349, Ale 2026-12-27): surfaces, pills and the shell take a
